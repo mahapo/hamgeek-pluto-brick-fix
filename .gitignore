@@ -1,0 +1,15 @@
+# Recovery working dir: downloaded firmware (87 MB+), serial dumps, scratch files.
+# The firmware is NOT redistributed here — download it from the upstream release
+# linked in README.md. Serial logs may contain board MACs, so they're excluded.
+recovery/
+.claude/
+
+# misc
+*.log
+*.pid
+__pycache__/
+*.pyc
+.DS_Store
+docs/
+/tmp/
+2026-*-i-have-bricked-*.txt
