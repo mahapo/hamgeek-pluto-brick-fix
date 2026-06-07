@@ -12,11 +12,19 @@ Related discussion: <https://github.com/plutoplus/plutoplus/issues/51>
 | Path | Description |
 |---|---|
 | `README.md` | This recovery guide. |
+| `PROMPT-TEMPLATE.md` | Copy-paste prompt to have **Claude Code** do this recovery for you (this is how it was actually solved). |
 | `recovery-full-transcript.md` | Complete, untruncated log of the real recovery session (every command + output) — use it as a worked example / evidence. |
 | `tools/serial-logger.py` | Robust multi-channel pyserial logger for the FTDI Debug console (survives the USB re-enumeration on each power-cycle). |
 | `docs-ref/` | The seller's "Firmware Guide for Pluto+ Rev.5" (states the LibreSDR basis + v0.39 incompatibility). |
 
 > The community firmware itself is **not** redistributed here — download it from the upstream releases linked below. Personal data in the transcript (paths, MACs, host serial, LAN IP) has been redacted.
+
+### How this was actually solved: Claude Code 🤖
+This entire recovery — diagnosing the brick, downloading the right firmware, reformatting and writing the SD card, watching the FTDI serial console, logging into the board, and flashing QSPI — was driven by **[Claude Code](https://claude.com/claude-code)** operating the Mac's terminal directly. The human only did the physical steps (insert card, swap cables, power-cycle).
+
+**If you just want it fixed:** open Claude Code in an empty folder and paste the prompt in **[`PROMPT-TEMPLATE.md`](PROMPT-TEMPLATE.md)**, then follow its physical-step instructions. The manual procedure below is the same thing written out by hand, for people who prefer (or need) to do it themselves.
+
+> ⚠️ An AI agent running terminal commands can do destructive things (e.g. reformat a disk). Read what it proposes and always confirm the disk it formats is your **SD card**, not your system drive.
 
 ---
 
